@@ -53,34 +53,34 @@ let peakH = 0, peakN = 0; for (let h = 0; h < H.hours; h++) { const n = H.runs_s
 const first = L.agg.project_first_hour.map((h) => h * 60);
 
 /* 画面上的字都收在这里：既是文案，也是等字体到齐时要探的字 */
-const TXT = { head: '全自主科研系统 · 38 天 → ' + DUR + ' 秒', night: '夜班', day: '白班', dayN: ['第 ', ' 天 · '], span: ['历时 ', ' 天 ', ' 小时'], rows: ['交出去的作业', 'GPU·小时', '往来的信', '此刻醒着'],
-  t1: '我睡觉的时候，', t2a: '它们', t2b: '在做实验。', tsub: '38 天 → ' + DUR + ' 秒 · 每一个光点，都是一封真的信', part: '系统部件',
+const TXT = { head: '自主科研系统 · 38 天 → ' + DUR + ' 秒', night: '夜班', day: '白班', dayN: ['第 ', ' 天 · '], span: ['历时 ', ' 天 ', ' 小时'], rows: ['交出去的作业', 'GPU·小时', '消息', '此刻醒着'],
+  t1: '我把日常实验交给', t2a: '它们', t2b: '自己跑。', tsub: '38 天 → ' + DUR + ' 秒 · 每个光点对应一条真实消息', part: '系统部件',
   win1: '驾驶舱 · 谁醒着', win2: '驾驶舱 · 一小时的作业', real: '实拍', alias: '名字是化名',
-  name: 'Yizhe Ruan', sys: '全自主科研系统 · 第五代', tot: [' 条作业 · ', ' GPU·小时 · ', ' 封信 · 38 天'], src: '数据：真实记录的时间戳与计数；课题、机器、作业一律化名',
+  name: 'Yizhe Ruan', sys: '自主科研系统 · 第五代', tot: [' 条作业 · ', ' GPU·小时 · ', ' 条消息 · 38 天'], src: '时间戳和计数来自真实记录，课题、机器和作业都用了化名',
   cred: '头像：驾驶舱的原样 · DiceBear：Lorelei、Notionists（CC0）· Kenney（CC0）· Lorc，game-icons.net（CC BY 3.0）' };   /* 片里出现的头像用到的第三方素材，署名跟着片子走 */
 
 /* ── 时间表：片中秒数 → 数据里的分钟数。慢镜头两段，其余快进 ── */
 const peakT = peakH * 60;
 const SEG = [
   { a: 0, b: 3.5, t0: nightT - 34, t1: nightT - 30, id: 'title' },
-  { a: 3.5, b: 7.5, t0: first[0] - 300, t1: first[0] + 480, id: 'open', cap: ['10-21　题面交进去，', 'Project A 起跑。'] },
-  { a: 7.5, b: 23, t0: first[0] + 480, t1: peakT - 90, id: 'lapseA', cap: ['快进两周：差不多一秒一天。', '亮着的格子，是一张正在跑的 GPU。'], capWin: [7.5, 12.2] },
-  { a: 23, b: 28, t0: peakT - 90, t1: peakT + 150, id: 'peak', cap: ['慢下来看一个晚上——', '这一小时交出去 ' + peakN + ' 条作业，38 天里最多。'] },
-  { a: 28, b: 42, t0: peakT + 150, t1: first[2] - 240, id: 'lapseB', cap: ['橙色的 Project B 接上来了。', '光点是信：素色的周知，带颜色的等回话。'], capWin: [28, 33.4] },
-  { a: 42, b: 52, t0: first[2] - 240, t1: nightT - 120, id: 'lapseC', cap: ['青色的 Project C 也接上来了。', '三个课题接力，常有两个同时在忙。'], capWin: [47.5, 52] },   /* 这句出来时画面上的日期已经走到 11-21 之后，所以字幕里不写起跑那天的日期 */
-  { a: 52, b: 57.5, t0: nightT - 120, t1: nightT + 120, id: 'night', cap: ['凌晨两点半。PI 三个多小时没写过信，', '它们没睡。'] },
+  { a: 3.5, b: 7.5, t0: first[0] - 300, t1: first[0] + 480, id: 'open', cap: ['10-21，把题目交进去，', 'Project A 跑起来了。'] },
+  { a: 7.5, b: 23, t0: first[0] + 480, t1: peakT - 90, id: 'lapseA', cap: ['快进两周，大概一秒一天。', '亮着的格子都是在跑的 GPU 作业。'], capWin: [7.5, 12.2] },
+  { a: 23, b: 28, t0: peakT - 90, t1: peakT + 150, id: 'peak', cap: ['放慢看一个晚上。', '这一小时提交了 ' + peakN + ' 个作业，38 天里最多。'] },
+  { a: 28, b: 42, t0: peakT + 150, t1: first[2] - 240, id: 'lapseB', cap: ['橙色是 Project B。', '光点是消息，素色只通知，带颜色的等回复。'], capWin: [28, 33.4] },
+  { a: 42, b: 52, t0: first[2] - 240, t1: nightT - 120, id: 'lapseC', cap: ['青色的 Project C 也来了。', '三个课题轮着跑，经常有两个在忙。'], capWin: [47.5, 52] },   /* 这句出来时画面上的日期已经走到 11-21 之后，所以字幕里不写起跑那天的日期 */
+  { a: 52, b: 57.5, t0: nightT - 120, t1: nightT + 120, id: 'night', cap: ['凌晨两点半。PI 三个多小时没发消息了，', '它们还在跑。'] },
   { a: 57.5, b: 62.5, t0: nightT + 120, t1: END, id: 'last' },
-  { a: 62.5, b: 67.5, t0: END, t1: END, id: 'now', cap: ['38 天，一个人，没有夜班。'] },
+  { a: 62.5, b: 67.5, t0: END, t1: END, id: 'now', cap: ['38 天跑下来就一个人，没值过夜班。'] },
   { a: 67.5, b: 70, t0: END, t1: END, id: 'end' },
 ];
 /* 五处部件简介：片中的起止秒、名字、一行字幕、小图里从左到右摆什么。
    小图的元件只有三种：头像位图（av）、细线画的一张纸或卡（doc / card / sheet）、一排小格（cells）；之间是一根带箭头的细线。 */
 const FEAT = [
-  { a: 12.6, b: 17.4, id: 'decision', name: '决策卡', cap: '要 PI 拍板的事，写成一张决策卡。', row: [['av', 'dirA', '主任'], ['card', '', '决策卡'], ['av', 'pi', 'PI 签字']] },
-  { a: 17.8, b: 22.6, id: 'digest', name: '监理小报', cap: '该 PI 看的，监理整理成一份小报。', row: [['av', 'sup', '监理'], ['sheet', '', '小报'], ['av', 'pi', 'PI']] },
-  { a: 34, b: 39.4, id: 'forge', name: '外包线', cap: '主任把活派给独立的线，做完交回。', row: [['av', 'dirB', '主任'], ['av', 'eng', '一条独立的线']], back: true },
-  { a: 42.3, b: 47.1, id: 'kickoff', name: '课题开启', cap: '新课题立项：主任与研究桌入场。', row: [['av', 'pi', 'PI'], ['doc', '', '题面'], ['av2', 'dirC resC', '主任与研究桌']] },
-  { a: 57.9, b: 62.2, id: 'patrol', name: '巡查', cap: '最后三天。协调器照旧每分钟巡一轮。', row: [['av', 'sys', '协调器'], ['cells', '环境 对账 会话 等待 投递 拉起 归档', '一把锁，七步，先看清再动手']] },
+  { a: 12.6, b: 17.4, id: 'decision', name: '决策卡', cap: '需要 PI 决定的事会写成决策卡。', row: [['av', 'dirA', '主任'], ['card', '', '决策卡'], ['av', 'pi', 'PI 签字']] },
+  { a: 17.8, b: 22.6, id: 'digest', name: '监理小报', cap: '监理把 PI 该看的内容整理成小报。', row: [['av', 'sup', '监理'], ['sheet', '', '小报'], ['av', 'pi', 'PI']] },
+  { a: 34, b: 39.4, id: 'forge', name: '外包线', cap: '主任把任务派给独立的线，做完再交回来。', row: [['av', 'dirB', '主任'], ['av', 'eng', '一条独立的线']], back: true },
+  { a: 42.3, b: 47.1, id: 'kickoff', name: '课题开启', cap: '新课题启动，主任和研究桌就进来了。', row: [['av', 'pi', 'PI'], ['doc', '', '题面'], ['av2', 'dirC resC', '主任与研究桌']] },
+  { a: 57.9, b: 62.2, id: 'patrol', name: '巡查', cap: '最后三天，协调器还是每分钟巡查一次。', row: [['av', 'sys', '协调器'], ['cells', '环境 对账 会话 等待 投递 拉起 归档', '一把锁，七步，先看清再动手']] },
 ];
 const featAt = (sec) => FEAT.find((f) => sec >= f.a && sec < f.b) || null;
 /* 这一刻该出哪句字幕：部件简介优先；段落自己的字幕只在它的时间窗里出 */

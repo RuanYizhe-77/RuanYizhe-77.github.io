@@ -21,16 +21,16 @@ function roundRect(c, x, y, w, h, r) { r = Math.min(r, w / 2, h / 2); c.beginPat
 function fit(c) { const r = c.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2.5), w = Math.round(r.width), h = Math.round(r.height);
   if (c.width !== Math.round(w * d) || c.height !== Math.round(h * d)) { c.width = Math.round(w * d); c.height = Math.round(h * d); }
   const ctx = c.getContext('2d'); ctx.setTransform(d, 0, 0, d, 0, 0); return { ctx, w, h, d }; }
-/* ── 语言：zh、en 或 both（两种都显示，默认）。页面上成对的文字由样式表按 <html data-lang> 藏掉一种；脚本自己写出来的字用 t(中文, 英文) 取 ── */
-let LANG = 'both';
-const t = (zh, en, sep) => LANG === 'zh' ? zh : LANG === 'en' ? en : zh + (sep == null ? ' ' : sep) + en;
-/* 成对的标记：两种都显示时，中文在前，英文跟在后面（样式表管主次） */
-const pair = (zh, en) => LANG === 'zh' ? zh : LANG === 'en' ? en : '<span class="zh">' + zh + '</span><span class="en" lang="en">' + en + '</span>';
+/* ── 语言：zh（默认）或 en，一次只显示一种（追问 13 的补充：不再有「中英都显示」那一档）。页面上成对的文字由样式表按 <html data-lang> 藏掉一种；脚本自己写出来的字用 t(中文, 英文) 取 ── */
+let LANG = 'zh';
+const t = (zh, en) => LANG === 'en' ? en : zh;
+/* 脚本写进页面的一段字：只写此刻这一种语言（换语言时各模块重写一遍） */
+const pair = t;
 const durZh = (m) => { if (m < 1) return '不到 1 分钟'; if (m < 60) return Math.round(m) + ' 分钟'; const h = Math.floor(m / 60), r = Math.round(m % 60); return h + ' 小时' + (r ? ' ' + r + ' 分' : ''); };
 const durEn = (m) => { if (m < 1) return '<1 min'; if (m < 60) return Math.round(m) + ' min'; const h = Math.floor(m / 60), r = Math.round(m % 60); return h + ' h' + (r ? ' ' + r + ' min' : ''); };
 function dur(m) { return LANG === 'en' ? durEn(m) : durZh(m); }
 const DOW_ZH = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'], DOW_EN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-const DOW = new Proxy([], { get: (o, k) => LANG === 'en' ? DOW_EN[k] : LANG === 'zh' || DOW_EN[k] == null ? DOW_ZH[k] : DOW_ZH[k] + ' ' + DOW_EN[k] });   /* 中英对照时两种都写：周一 Mon */
+const DOW = new Proxy([], { get: (o, k) => LANG === 'en' ? DOW_EN[k] : DOW_ZH[k] });
 const ROLE_EN = { 'PI': 'PI', '监理': 'Supervisor', '主任': 'Director', '研究员': 'Researcher', '复核': 'Reviewer', '写手': 'Writer', '施工': 'Builder', '协调器': 'Coordinator' };
 const roleEn = (zh) => ROLE_EN[zh] || zh;
 const MONO = '"JetBrains Mono Variable","Noto Sans SC Variable",monospace', SANS = '"Inter Variable","Noto Sans SC Variable",sans-serif';
@@ -72,7 +72,7 @@ function applyAssets(scope) { $$('img[data-asset]', scope || document).forEach((
 /* ── 配色只有一套：系统区的图一律按深色画（驾驶舱实拍用深色的那一张） ── */
 function setTheme() { root.dataset.theme = 'night'; readCols(); applyAssets(document); emit('theme', 'night'); }
 /* ── 语言开关 ── */
-function setLang(m, quiet) { LANG = m === 'zh' || m === 'en' ? m : 'both'; if (LANG === 'both') delete root.dataset.lang; else root.dataset.lang = LANG; root.lang = LANG === 'en' ? 'en' : 'zh-Hans';
+function setLang(m, quiet) { LANG = m === 'en' ? 'en' : 'zh'; root.dataset.lang = LANG; root.lang = LANG === 'en' ? 'en' : 'zh-Hans';
   $$('.lang-sw button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === LANG)));
   if (!quiet) { try { localStorage.setItem('site-lang', LANG); } catch (e) { /* 存不了就算了 */ } }
   emit('lang', LANG); emit('resize'); spyMark(); }
@@ -114,7 +114,7 @@ function reveal(scope) { if (REDUCED || !('IntersectionObserver' in window)) { $
 /* <html> 上的 js 类：页面最前面那一行脚本先加上（样式里「脚本跑起来才生效」的部分都挂在它下面，比如进场的淡入）；
    这里再确认一次，并立一面旗 __booted。页面读完时这面旗要是没立起来（脚本文件没取到、半路出错），最前面那一行会把 js 类摘掉，页面退回静态版。 */
 function boot() { root.classList.add('js'); readCols(); wireNav(); setTheme();
-  { let m = 'both'; try { m = localStorage.getItem('site-lang') || 'both'; } catch (e) { m = 'both'; } LANG = m === 'zh' || m === 'en' ? m : 'both'; }
+  { let m = 'zh'; try { m = localStorage.getItem('site-lang') || 'zh'; } catch (e) { m = 'zh'; } LANG = m === 'en' ? 'en' : 'zh'; }   /* 以前存过「both」的，当作中文 */
   mountAvatars(document); initModules(); spy(); setLang(LANG, true); settle(); reveal(document); solid();
   let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => emit('resize'), 80); });
   window.__booted = true;

@@ -1,7 +1,7 @@
 # Yizhe Ruan
 
-> 个人主页（中英对照）。机器学习研究者 · 医学 AI、生成式 AI 与基础模型适配；博士后，东京科学大学 铃木贤治研究室；博士毕业于东京大学。日本东京。
-> Personal homepage (Chinese and English). ML Researcher · Medical AI, Generative AI, and Foundation Model Adaptation. Postdoctoral Researcher, Institute of Science Tokyo, Kenji Suzuki Laboratory; Ph.D. from The University of Tokyo. Tokyo, Japan.
+> 个人主页（中英对照）。我做自主科研 AI 智能体系统，应用在医学影像方向。；研究员，东京科学大学 铃木贤治研究室；博士毕业于东京大学。日本东京。
+> Personal homepage (Chinese and English). I build autonomous AI research agents and apply them to medical imaging.. Researcher, Institute of Science Tokyo, Kenji Suzuki Laboratory; Ph.D. from The University of Tokyo. Tokyo, Japan.
 
 ## 这一页从上到下 / Sections
 
@@ -24,5 +24,5 @@
 
 - [简历 CV](cv.txt)
 
-全自主科研系统那一块的数字截至 2026-11-28 16:08 UTC；课题、机器、作业一律化名。
+自主科研系统那一块的数字截至 2026-11-28 16:08 UTC；课题、机器、作业一律化名。
 Numbers in the autonomous research system section are as of 2026-11-28 16:08 UTC; projects, machines and jobs are pseudonymized.

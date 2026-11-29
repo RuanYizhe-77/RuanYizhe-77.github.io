@@ -16,6 +16,8 @@ S0.module('#cockpit', (host) => {
   function set(k, quiet) { key = k; const sh = SHOTS[k]; im.dataset.asset = 'real/cockpit-' + k; im.setAttribute('height', sh.h); im.alt = sh.alt; S0.applyAssets(host);
     if (!quiet && !S0.REDUCED) { im.classList.remove('swap'); void im.offsetWidth; im.classList.add('swap'); }
     $('#realView').setAttribute('aria-labelledby', 'tab-' + k);
+    /* 手机上这张图比屏宽、要横着滑：「一小时的作业」的色条都在右边，默认停在右端；「谁醒着」从左端看起 */
+    { const v = $('#realView'), park = () => { if (v.scrollWidth > v.clientWidth + 4) v.scrollLeft = k === 'swimlane' ? v.scrollWidth : 0; }; park(); if (!im.complete) im.addEventListener('load', park, { once: true }); }
     $$('[role="tab"]', host).forEach((b) => { const on = b.dataset.k === k; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; }); }
   host.addEventListener('click', (e) => { const b = e.target.closest('[role="tab"]'); if (b) set(b.dataset.k); });
   host.addEventListener('keydown', (e) => { if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; const i = (keys.indexOf(key) + (e.key === 'ArrowRight' ? 1 : keys.length - 1)) % keys.length; set(keys[i]); $('#tab-' + keys[i]).focus(); e.preventDefault(); });

@@ -27,10 +27,10 @@ function heroCap() { const s = site(heroT), n = (scene.S.occ || []).reduce((a, b
 /* 悬停卡只有一行，贴在头像正下方（机器的贴在正上方），刚好落在两排之间的空里：不盖住别的角色 */
 const tick = (p) => p >= 0 ? '<i style="background:' + COL.p[p] + '"></i>' : '';
 /* 提示卡：第一行是名字、那句话（中文；只看英文时是英文），后面可以跟几个小格；中英对照时英文那句话另起一行、淡一档 */
-const tipRows = (head, zh, en, extra) => '<div class="r">' + head + '<span>' + (S0.lang === 'en' ? en : zh) + '</span>' + (extra || '') + '</div>' + (S0.lang === 'both' ? '<div class="r e" lang="en"><span>' + en + '</span></div>' : '');
+const tipRows = (head, zh, en, extra) => '<div class="r">' + head + '<span>' + (S0.lang === 'en' ? en : zh) + '</span>' + (extra || '') + '</div>';
 const PULSE = { awake: ['醒着', 'awake'], asleep: ['睡着', 'asleep'], unknown: ['课题还没开始', 'project not started'] };
 function whoTip(id) { const i = scene.info(id), ps = PULSE[i.state] || PULSE.unknown;
-  const last = (en) => i.state === 'unknown' ? '' : ' · ' + (i.last == null ? (en ? 'no messages yet' : '还没有收发过信') : en ? 'last message ' + (i.last < 1 ? 'just now' : S0.durEn(i.last) + ' ago') : '上一封信 ' + (i.last < 1 ? '刚刚' : S0.durZh(i.last) + '前'));
+  const last = (en) => i.state === 'unknown' ? '' : ' · ' + (i.last == null ? (en ? 'no messages yet' : '还没有收发过消息') : en ? 'last message ' + (i.last < 1 ? 'just now' : S0.durEn(i.last) + ' ago') : '上一条消息 ' + (i.last < 1 ? '刚刚' : S0.durZh(i.last) + '前'));
   return tipRows('<b>' + tick(i.p) + whoName(id) + '</b>', ps[0] + last(false), ps[1] + last(true)); }
 function plateTip(n) { const q = scene.plateInfo(n), by = [0, 1, 2].filter((p) => q.by[p]).map((p) => '<span>' + tick(p) + 'ABC'[p] + ' ' + q.by[p] + '</span>').join('');
   /* 分母不是这台机器的总卡数，是 38 天里我们在它上面同时用到过的最多卡数，所以写成「最多同时」 */
@@ -81,10 +81,10 @@ function drawStrip() { if (!stripStatic) buildStrip(); if (!stripStatic) return;
 function stripHourAt(clientX) { const r = strip.getBoundingClientRect(), g = stripGeo; return clamp(Math.floor((clientX - r.left - g.pad) / g.colW), 0, g.N - 1); }
 function showStripTip(hI, clientX) { const s = site(hI * 60), g = stripGeo; let gpu = 0; const rows = [];
   /* 第一行写两列数各是什么（中英对照时两种都写），下面三行只写数 */
-  rows.push(['', t('作业', 'jobs') + ' · ' + t('信', 'msgs')]);
+  rows.push(['', t('作业', 'jobs') + ' · ' + t('消息', 'msgs')]);
   for (let p = 0; p < 3; p++) { gpu += H.gpu_busy[p][hI]; rows.push(['<i style="background:' + COL.p[p] + '"></i>' + L.projects[p], H.runs_submitted[p][hI] + ' · ' + H.letters[p][hI]]); }
   rows.push([t('占用的 GPU（均值）', 'GPUs busy (mean)'), gpu.toFixed(1)]);
-  stripTip.innerHTML = S0.card('h5', fmtMD(s) + ' ' + DOW[s.dow] + ' ' + p2(s.hh) + ':00', -1, rows, (isNight(s.hh) ? t('夜里', 'night') + ' · ' : '') + t('上面的图回到了这一小时', 'the map above shows this hour')); stripTip.classList.add('on');
+  stripTip.innerHTML = S0.card('h5', fmtMD(s) + ' ' + DOW[s.dow] + ' ' + p2(s.hh) + ':00', -1, rows, (isNight(s.hh) ? t('夜里', 'night') + ' · ' : '') + t('在场图回到了这一小时', 'the map shows this hour')); stripTip.classList.add('on');
   stripTip.style.left = '0px'; const r = strip.getBoundingClientRect(), tw = stripTip.offsetWidth; let lx = clientX - r.left + 14; if (lx + tw > r.width - 8) lx = clientX - r.left - tw - 14;
   stripTip.style.left = Math.max(8, lx) + 'px'; stripTip.style.top = (g.top - 4 - (g.h < 190 ? stripTip.offsetHeight - 20 : 0)) + 'px'; }
 const stripAt = (e) => { if (!stripGeo) return; stripHover = stripHourAt(e.clientX); showStripTip(stripHover, e.clientX); };
