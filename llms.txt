@@ -1,0 +1,28 @@
+# Yizhe Ruan
+
+> 个人主页（中英对照）。机器学习研究者 · 医学 AI、生成式 AI 与基础模型适配；博士后，东京科学大学 铃木贤治研究室；博士毕业于东京大学。日本东京。
+> Personal homepage (Chinese and English). ML Researcher · Medical AI, Generative AI, and Foundation Model Adaptation. Postdoctoral Researcher, Institute of Science Tokyo, Kenji Suzuki Laboratory; Ph.D. from The University of Tokyo. Tokyo, Japan.
+
+## 这一页从上到下 / Sections
+
+- [简介 About](index.html#top)
+- [系统 System](index.html#lab)
+- [论文 Publications](index.html#papers)
+- [经历 Experience](index.html#experience)
+- [开源项目 Open source](index.html#composer)
+- [技能 Skills](index.html#skills)
+- [联系 Contact](index.html#contact)
+
+## 联系 / Contact
+
+- 邮箱 Email：yizhe.r.3d8d@m.isct.ac.jp
+- GitHub：https://github.com/RuanYizhe-77
+- 领英 LinkedIn：https://www.linkedin.com/in/YizheRuan
+- 谷歌学术 Google Scholar：https://scholar.google.com/citations?hl=en&user=ebZxib8AAAAJ
+
+## 纯文字 / Plain text
+
+- [简历 CV](cv.txt)
+
+全自主科研系统那一块的数字截至 2026-11-28 16:08 UTC；课题、机器、作业一律化名。
+Numbers in the autonomous research system section are as of 2026-11-28 16:08 UTC; projects, machines and jobs are pseudonymized.

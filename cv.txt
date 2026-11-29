@@ -1,0 +1,168 @@
+Yizhe Ruan
+机器学习研究者 · 医学 AI、生成式 AI 与基础模型适配
+ML Researcher · Medical AI, Generative AI, and Foundation Model Adaptation
+
+日本东京（Tokyo, Japan）
+邮箱      yizhe.r.3d8d@m.isct.ac.jp
+GitHub    https://github.com/RuanYizhe-77
+领英      https://www.linkedin.com/in/YizheRuan
+谷歌学术  https://scholar.google.com/citations?hl=en&user=ebZxib8AAAAJ
+
+现在
+  博士后，东京科学大学（Institute of Science Tokyo，原东京工业大学）
+    综合研究院 · 生物医学 AI 研究单元（Biomedical AI Research Unit (BMAI), Institute of Integrated Research）
+    铃木贤治研究室（Kenji Suzuki Laboratory）
+    合作导师：铃木贤治教授（Prof. Kenji Suzuki）
+
+简介
+  做私有数据条件下、带先验的医学图像分割，主攻以斑块为中心的冠脉 CT 血管造影（CCTA）：
+  标注少，罕见的病变形态多，数据又不能外传，分割很难做稳。
+  熟悉用 PyTorch / MONAI 搭医学图像分割的流水线、可控的扩散式数据增广，以及把视觉基础模型适配到专门的医学分类体系。
+  博士后期间搭建并运行一套全自主科研系统。
+
+教育
+  2021.09 – 2026.09  博士，东京大学，信息科学与技术（Information Science and Technology）。已毕业。
+    导师：Prof. Tatsuya Harada。
+    论文方向：私有域 CCTA 上带先验的医学图像分割，应对解剖结构不稳定、证据稀少与表征失配。
+  2019.09 – 2021.09  硕士，东京大学，信息科学与技术（Information Science and Technology）。
+  2015.09 – 2019.09  工学学士，立命馆大学 / 大连理工大学，信息科学与工程（双学位项目；京都 / 大连）。
+
+经历
+  2021.09 – 2026.09  理化学研究所 AIP（RIKEN Center for Advanced Intelligence Project），研究兼职（Research Part-time Worker），东京。
+    · 为医学 AI 应用项目开发并维护深度学习流水线，侧重私有临床数据与可复现的实验。
+    · 用 Python / PyTorch 实现训练、评测与对比实验的流程，与学术界和面向产业的研究者合作。
+    · 在长期的医学图像分析项目里，兼顾模型设计、数据约束与面向部署的考虑。
+
+博士后阶段：全自主科研系统（第五代）
+  一间由 AI 会话坐班的研究室：文件柜、命令行工具、各有身份的会话、一块只读的驾驶舱。
+  没有常驻的中枢进程；状态全在盘上；人只在决策卡上签字。
+  这一代的运行数据（2026-10-21 至 2026-11-28 16:08 UTC）：
+    作业 9,901 条，其中 8,112 条成功；GPU 用量 5,179 GPU·小时；5 台机器。
+    信件 20,407 封，PI 亲手写的占 4%。
+    3 个课题接力并行；想法卡 167 张，探索 439 段，独立复核 288 份，决策卡 110 张。
+  内核：2,623 次提交；测试函数从 172 个长到 3,629 个；约 6.7 万行 Python。
+  论文：在投，录用后公开。
+
+论文（博士阶段，均为第一作者）
+  Physiology-aware PolySnake for Coronary Vessel Segmentation. WACV 2025.
+    https://ieeexplore.ieee.org/abstract/document/10943376
+    冠脉血管壁分割：基于轮廓的框架，内外两条边界一起建模，加上几何与生理约束。
+  Enhancing Plaque Segmentation in CCTA with Prompt-based Diffusion Data Augmentation. TMLR 2025.
+    https://openreview.net/forum?id=hbTYt8PX9n
+    斑块分割的数据增广：用提示条件的潜空间扩散，在类别极不平衡、标注很少时可控地合成多类斑块。
+  Contrastive VQ Priors for Multi-Class Plaque Segmentation via SAM Adaptation. TMLR 2026.
+    https://openreview.net/forum?id=5P7HfuejgL
+    多类斑块分割：用向量量化与有监督对比学习学出 CCTA 的纹理先验，再注入 SAM 的编码器。
+
+开源项目
+  AI Composer: Autonomous Anime OP Generation with Multi-Model Self-Review（2026，Research Engineering POC）
+    https://github.com/RuanYizhe-77/anime-op-aicomposer
+    · 在本地跑的多模型动画片头曲作曲器：给一段日语故事梗概，出一首完整的演唱音频。
+      Qwen2.5-32B-Instruct 规划，ACE-Step 1.5 生成歌曲，Qwen2-Audio-7B-Instruct 评审，Demucs 分离，faster-whisper 做日语语音识别。
+    · 生成、评审、修改的闭环，带确定性的质量闸门与多模态的反馈：看叙事连贯、音乐结构、情绪贴合、人声与歌词对齐。
+    · 模块化的模型适配器与结构化的中间表示，把故事规划、词曲规划、歌曲合成、音频评审与后处理拆开。
+
+技能
+  编程：Python、PyTorch、NumPy
+  医学 AI / 视觉：CCTA 分割、医学图像分析、图像分割、目标检测、表示学习
+  生成式 AI：扩散模型、潜空间扩散、InstructPix2Pix、LoRA 适配、提示条件合成、ACE-Step 音频生成、Qwen2.5 / Qwen2-Audio 编排
+  基础模型 / VLM：SAM 适配、Qwen2.5-VL 推理、置信度校准、选择性预测、特征融合
+
+求职意向与语言
+  意向：医学 AI、生成式 AI、基础模型、VLM 与应用机器学习方向的研究与研究工程岗位；可去新加坡。
+  语言：英语、中文流利。现居日本。
+
+========================================================================
+English
+========================================================================
+
+Yizhe Ruan
+ML Researcher · Medical AI, Generative AI, and Foundation Model Adaptation
+
+Tokyo, Japan
+Email           yizhe.r.3d8d@m.isct.ac.jp
+GitHub          https://github.com/RuanYizhe-77
+LinkedIn        https://www.linkedin.com/in/YizheRuan
+Google Scholar  https://scholar.google.com/citations?hl=en&user=ebZxib8AAAAJ
+
+Now
+  Postdoctoral Researcher, Institute of Science Tokyo (formerly Tokyo Institute of Technology)
+    Biomedical AI Research Unit (BMAI), Institute of Integrated Research
+    Kenji Suzuki Laboratory
+    Host: Prof. Kenji Suzuki
+
+Summary
+  Prior-guided medical image segmentation under private-data constraints, with a focus on plaque-centric
+  coronary CT angiography (CCTA), where limited annotations, rare pathological patterns, and restricted
+  data sharing make robust segmentation difficult.
+  Experienced in PyTorch/MONAI pipelines for medical image segmentation, controllable diffusion-based data
+  augmentation, and adaptation of vision foundation models to specialized medical taxonomies.
+  As a postdoc, built and operates a fully autonomous research system.
+
+Education
+  2021.09 – 2026.09  Ph.D. in Information Science and Technology, The University of Tokyo. Graduated.
+    Advisor: Prof. Tatsuya Harada.
+    Thesis focus: prior-guided medical image segmentation for private-domain CCTA under anatomical
+    instability, evidence scarcity, and representation mismatch.
+  2019.09 – 2021.09  M.S. in Information Science and Technology, The University of Tokyo.
+  2015.09 – 2019.09  B.Eng. in Information Science & Engineering (Dual Degree Program),
+    Ritsumeikan University & Dalian University of Technology (Kyoto, Japan / Dalian, China).
+
+Experience
+  2021.09 – 2026.09  Research Part-time Worker, Center for Advanced Intelligence Project (AIP), RIKEN, Tokyo.
+    · Developed and maintained deep learning pipelines for applied medical AI projects, with emphasis on
+      private clinical datasets and reproducible experimentation.
+    · Implemented training, evaluation, and experimental comparison workflows in Python/PyTorch while
+      collaborating with academic and industry-facing researchers.
+    · Balanced model design, data constraints, and deployment-oriented considerations in long-term medical
+      image analysis projects.
+
+Postdoc: a fully autonomous research system (fifth generation)
+  A research lab staffed by AI sessions: a filing cabinet, command-line tools, sessions with distinct roles,
+  and a read-only cockpit. No resident central process; all state lives on disk; the human only signs
+  decision cards.
+  Run statistics for this generation (2026-10-21 to 2026-11-28 16:08 UTC):
+    9,901 jobs, of which 8,112 succeeded; 5,179 GPU-hours; 5 machines.
+    20,407 messages, 4% of them written by the PI.
+    3 projects taking turns and overlapping; 167 idea cards, 439 explorations, 288 independent reviews, 110 decision cards.
+  Kernel: 2,623 commits; test functions grew from 172 to 3,629; about 67k lines of Python.
+  Papers: under review, to be made public upon acceptance.
+
+Publications (Ph.D., all first author)
+  Physiology-aware PolySnake for Coronary Vessel Segmentation. WACV 2025.
+    https://ieeexplore.ieee.org/abstract/document/10943376
+    A physiology-aware contour-based framework for coronary vessel wall segmentation, jointly modeling inner
+    and outer boundaries with geometric and physiological constraints.
+  Enhancing Plaque Segmentation in CCTA with Prompt-based Diffusion Data Augmentation. TMLR 2025.
+    https://openreview.net/forum?id=hbTYt8PX9n
+    A prompt-conditioned latent diffusion framework for controllable multi-class plaque synthesis under
+    severe class imbalance and limited annotations.
+  Contrastive VQ Priors for Multi-Class Plaque Segmentation via SAM Adaptation. TMLR 2026.
+    https://openreview.net/forum?id=5P7HfuejgL
+    Discrete CCTA texture priors learned with VQ-based representation learning and supervised contrastive
+    training, injected into a foundation-model encoder for multi-class plaque segmentation.
+
+Open source
+  AI Composer: Autonomous Anime OP Generation with Multi-Model Self-Review (2026, Research Engineering POC)
+    https://github.com/RuanYizhe-77/anime-op-aicomposer
+    · A local multi-model anime OP composer that converts Japanese story briefs into full sung audio by
+      orchestrating Qwen2.5-32B-Instruct planning, ACE-Step 1.5 song generation, Qwen2-Audio-7B-Instruct
+      critique, Demucs separation, and faster-whisper Japanese ASR.
+    · A closed-loop generate–critique–refine system with deterministic quality gates and multimodal feedback
+      for narrative coherence, musical structure, emotional fit, and vocal/lyric alignment.
+    · Modular model adapters and structured intermediate representations that decouple story planning,
+      lyric/music planning, song synthesis, audio critique, and post-processing.
+
+Skills
+  Programming: Python, PyTorch, NumPy
+  Medical AI / CV: CCTA segmentation, medical image analysis, image segmentation, object detection,
+    representation learning
+  Generative AI: diffusion models, latent diffusion, InstructPix2Pix, LoRA adaptation, prompt-conditioned
+    synthesis, ACE-Step audio generation, Qwen2.5/Qwen2-Audio orchestration
+  Foundation / VLM: SAM adaptation, Qwen2.5-VL inference, confidence calibration, selective prediction,
+    feature fusion
+
+Interests and languages
+  Seeking research and research engineering roles in medical AI, generative AI, foundation models, VLMs,
+  and applied machine learning. Open to Singapore.
+  Fluent in English and Chinese; based in Japan.
