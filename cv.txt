@@ -1,5 +1,5 @@
 Yizhe Ruan
-我做自主科研 AI 智能体系统，应用在医学影像方向。
+研究员 · 自主科研 AI 系统与医学影像
 
 日本东京（Tokyo, Japan）
 邮箱      yizhe.r.3d8d@m.isct.ac.jp
@@ -8,61 +8,51 @@ GitHub    https://github.com/RuanYizhe-77
 谷歌学术  https://scholar.google.com/citations?hl=en&user=ebZxib8AAAAJ
 
 个人简介
-  我目前在东京科学大学铃木贤治研究室担任研究员。我开发并运行一套自主科研系统，用在医学影像方向。系统里的 AI 智能体会话负责提出想法、排期跑实验并互相复核，我只在决策卡上签字。我博士毕业于东京大学，研究私有数据条件下带先验的冠脉 CT 血管造影（CCTA）分割，以第一作者发表了三篇论文（WACV 2025、TMLR 2025、TMLR 2026）。
+  东京科学大学铃木贤治研究室研究员，做自主科研 AI 系统，应用在医学影像方向。开发并运行多智能体系统 AutoResearch，把课题从立题、实验、独立复核做到论文写作，人类 PI 只在关键决定上签字。博士毕业于东京大学，研究带先验的冠脉 CT 血管造影（CCTA）分割，发表三篇第一作者论文（WACV 2025、TMLR 2025、TMLR 2026）。
+
+AutoResearch
+  2026 – 现在  多智能体自主科研系统（创建者与 PI；私有仓库）
+    一套自主科研系统，由 AI 智能体分任主任、研究员、监理与复核，把课题从立题、实验、独立复核做到论文写作。PI 只在关键决定上签字。
+    · 把全部状态存成磁盘上的普通文件（想法卡、预注册方案、结果、复核意见和只追加账本），不设常驻中枢进程；每步都留记录，任何会话都能从文件接着做。
+    · 要求结果先通过独立复核才采纳：由另一个模型家族的单独会话，对照看到结果前冻结的判据核对。
+    · 把关键决定做成决策卡交给 PI：一句话标题，写清选项与后果，最多三个带出处的数字；PI 写的消息只占全部的 4%。
+    · 推进 3 个课题，5 台机器运行 38 天（2026-10-21 至 2026-11-28）：9,901 条作业、5,179 GPU·小时、20,407 条消息、288 份独立复核、110 张决策卡。
+    · 用于 CT 重建与病灶分割；论文在投，录用后公开。
 
 研究经历
-  2026 – 现在  研究员，东京科学大学 · 铃木贤治研究室，日本
-    · 综合研究院 · 生物医学 AI 研究单元；大学原东京工业大学。合作导师：铃木贤治教授。
-    · 我开发并运行第五代自主科研系统，由不同角色的 AI 智能体会话协作运转（包括主任、研究员、监理和独立复核），并配了磁盘文件柜、命令行工具和只读驾驶舱。系统没有常驻中枢进程，状态全部存在磁盘上，我只在决策卡上签字。
-    · 从 2026-10-21 到 2026-11-28，这一代系统一共跑了 9,901 条作业（其中 8,112 条成功），在 5 台机器上消耗 5,179 GPU·小时，产生 20,407 条消息（其中我作为 PI 自己写的占 4%）。期间三个课题依次或并行推进，累计产出 167 张想法卡、439 段探索、288 份独立复核和 110 张决策卡。
-    · 系统内核累计 2,623 次提交，约 6.7 万行 Python 代码，测试函数从 172 个增加到 3,629 个。
+  2026 – 现在  研究员，东京科学大学（原东京工业大学），铃木贤治研究室，日本东京
+    · 开发并运行 AutoResearch，在综合研究院生物医学 AI 研究单元（BMAI）做 CT 重建与病灶分割。
   2021.09 – 2026.09  研究兼职，理化学研究所 AIP（RIKEN Center for Advanced Intelligence Project），日本东京
-    · 在医学 AI 应用项目里，我负责开发和维护深度学习流水线，主要处理私有临床数据，并保证实验可以复现。
-    · 我用 Python 和 PyTorch 写训练、评测和对比实验的流程代码，和学术界以及偏产业方向的研究者一起合作。
-  2023 – 2026  博士阶段的研究，东京大学，日本东京
-    · CCTA 罕见斑块形态的提示条件扩散合成（TMLR 2025，第一作者）。针对标注少、类别极不平衡的情况，我设计了一套提示条件的潜空间扩散模型，用来可控地合成多类斑块。我用 PyTorch 和 MONAI 搭了整条流程，涵盖潜空间编码、条件控制、消融实验和下游验证，也在多器官肿瘤分割任务上验证了方法的迁移效果。
-    · 基于 SAM 适配与表征先验的 CCTA 斑块分割（TMLR 2026，第一作者）。针对私有医学分类体系，我做了基于 SAM 的多类斑块分割方法。我用向量量化和有监督对比学习学出离散的 CCTA 纹理先验，再通过特征感知注意力融合和专门的多类解码器，把这些先验注入基础模型的编码器中。
-    · 带生理约束的冠脉血管壁分割（WACV 2025，第一作者）。我提出了一种基于轮廓的分割方法，把血管的内外两条边界放在一起建模，并加入几何和生理约束，让管腔大小、管壁厚度这类依赖边界精度的 CCTA 测量结果更符合解剖结构。
+    · 开发并维护医学 AI 应用项目的深度学习流水线，处理私有临床数据并保证实验可复现。
+    · 用 Python 和 PyTorch 实现训练、评测与对比实验流程，与学术和偏产业方向研究者合作。
 
 教育背景
   2021.09 – 2026.09  博士，信息科学与技术，东京大学，日本东京
-    · 导师是 Prof. Tatsuya Harada。我的博士论文研究私有域 CCTA 上带先验的医学图像分割，主要针对解剖形态不稳定、可用证据少和特征表征不匹配的问题。
+    导师：Prof. Tatsuya Harada。博士论文：私有域冠脉 CT 血管造影（CCTA）上带先验的医学图像分割。
   2019.09 – 2021.09  硕士，信息科学与技术，东京大学，日本东京
   2015.09 – 2019.09  工学学士，信息科学与工程（双学位项目），立命馆大学 / 大连理工大学，日本京都 / 中国大连
-
-开源项目
-  2026  研究工程原型，AI Composer: Autonomous Anime OP Generation with Multi-Model Self-Review
-    https://github.com/RuanYizhe-77/anime-op-aicomposer
-    · 我写了一个在本地运行的多模型动画片头曲生成工具，输入一段日语故事梗概，就能输出完整的演唱音频。流程里用 Qwen2.5-32B-Instruct 做规划，ACE-Step 1.5 生成歌曲，Qwen2-Audio-7B-Instruct 评审成品，Demucs 分离人声，再用 faster-whisper 做日语语音识别。
-    · 成品生成后会经过评审和反复修改，中间结合确定性的质量检查和多模态反馈，重点核对叙事连贯性、音乐结构、情绪贴合度，以及人声和歌词是否对齐。
-
-专业技能
-  智能体系统
-    · 多智能体编排：让多个 AI 分工干活，各自做完自己的部分再往下交接
-    · 智能体运行框架：搭好外围程序，让 AI 能调用外部工具并稳定完成任务
-    · 长时程自主实验：不需要人一直盯着，系统可以连续几周自己安排并运行实验
-    · 上下文工程与记忆：控制 AI 每次只读必要的资料，并把重要信息留到后面用
-    · 自动查验与防跑偏：自动检查产出结果，发现出错或胡编就及时拦下来
-    · 算力与额度调度：按空闲 GPU 和模型额度给任务排队
-    · 多模型协作：把 Claude、GPT 和 Gemini 组合起来用，互相检查结果
-  机器学习工程
-    · PyTorch · JAX：平时写代码、训练模型用的主要工具
-    · 分布式训练：把模型训练和测试分到多张 GPU、多台机器上同时跑
-    · 可复现实验流水线：把实验流程固定下来，之后任何时候重跑都能得到一样的结果
-  医学影像 AI
-    · CT 重建与分割：把 CT 扫描数据还原成图像，并在图里标出冠脉血管和斑块
-    · 生成式数据增广：标注数据不够时，让模型生成额外样本来补足训练数据
-    · 基础模型适配：把 SAM、VLM 这类通用大模型调整到具体的医学任务上
-  语言：英语、中文流利
 
 发表论文
   Physiology-aware PolySnake for Coronary Vessel Segmentation. WACV 2025（第一作者）
     https://ieeexplore.ieee.org/abstract/document/10943376
+    提出基于轮廓的方法，在几何与生理约束下把血管内外两条边界一起建模，使管腔与管壁厚度测量更符合解剖结构。
   Enhancing Plaque Segmentation in CCTA with Prompt-based Diffusion Data Augmentation. TMLR 2025（第一作者）
     https://openreview.net/forum?id=hbTYt8PX9n
+    设计提示条件的潜空间扩散模型，在标注少、类别极不平衡时合成多类斑块；在下游分割上验证，并在多器官肿瘤分割上测试迁移。
   Contrastive VQ Priors for Multi-Class Plaque Segmentation via SAM Adaptation. TMLR 2026（第一作者）
     https://openreview.net/forum?id=5P7HfuejgL
-  自主科研系统产出的论文目前在投，录用后公开。
+    用向量量化（VQ）与有监督对比学习学出离散 CCTA 纹理先验，经特征感知注意力融合注入 SAM 编码器，用于多类斑块分割。
+
+开源项目
+  2026  AI Composer: Autonomous Anime OP Generation with Multi-Model Self-Review
+    https://github.com/RuanYizhe-77/anime-op-aicomposer
+    · 开发本地多模型工具，把日语故事梗概变成完整演唱的动画片头曲：Qwen2.5-32B-Instruct 做规划，ACE-Step 1.5 生成歌曲，Qwen2-Audio-7B-Instruct 评审音频，Demucs 分离人声，faster-whisper 做日语语音识别。
+    · 加入评审再修改回路，结合确定性质量检查与多模态反馈，核对叙事连贯、音乐结构、情绪贴合，以及人声与歌词是否对齐。
+
+专业技能
+  智能体系统：多智能体编排、智能体运行框架、长时程自主实验、上下文工程与记忆、自动查验与防跑偏、算力与额度调度、多模型协作、Claude、GPT、Gemini
+  机器学习工程：Python、PyTorch、JAX、MONAI、分布式训练、可复现实验流水线
+  医学影像 AI：CT 重建与分割、生成式数据增广、基础模型适配、SAM、VLM
 
 其他信息
   英语、中文流利；现居日本。
@@ -72,7 +62,7 @@ English
 ========================================================================
 
 Yizhe Ruan
-I build autonomous AI research agents and apply them to medical imaging.
+Researcher · Autonomous AI Research Systems and Medical Imaging
 
 Tokyo, Japan
 Email           yizhe.r.3d8d@m.isct.ac.jp
@@ -81,61 +71,51 @@ LinkedIn        https://www.linkedin.com/in/YizheRuan
 Google Scholar  https://scholar.google.com/citations?hl=en&user=ebZxib8AAAAJ
 
 Summary
-  I am a Researcher at Institute of Science Tokyo (Kenji Suzuki Laboratory). I build and run an autonomous research system and apply it to medical imaging. In this system, AI agent sessions come up with ideas and run experiments while reviewing each other's results, and I only sign off on decision cards. Before this, I earned my Ph.D. from The University of Tokyo, working on prior-guided medical image segmentation for coronary CT angiography (CCTA) under private-data constraints, with three first-author papers (WACV 2025, TMLR 2025, TMLR 2026).
+  Researcher at Institute of Science Tokyo (Kenji Suzuki Laboratory), developing autonomous AI research systems for medical imaging. Built and operate AutoResearch, a multi-agent system executing end-to-end research projects with human PI sign-off on key decisions. Ph.D. from The University of Tokyo on prior-guided coronary CT angiography (CCTA) segmentation, with three first-author papers (WACV 2025, TMLR 2025, TMLR 2026).
+
+AutoResearch
+  2026 – Present  Autonomous multi-agent research system (Creator and PI; private repository)
+    Coordinates AI agents as project directors, researchers, a supervisor, and an independent reviewer from problem formulation through experiments and review to paper writing, reserving PI sign-off for key decisions.
+    · Persist all state in plain files on disk (idea cards, pre-registered plans, results, reviews, and an append-only ledger) without a long-running central process, ensuring step-level auditability and resumability across sessions.
+    · Enforce independent review before accepting any result: a separate session from another model family validates outputs against criteria frozen before results are observed.
+    · Route key decisions to the PI via structured decision cards (one-line title, options and consequences, and at most three sourced numbers), with the PI writing 4% of all messages.
+    · Executed 3 projects over 38 days (2026-10-21 to 2026-11-28) across 5 machines: 9,901 jobs, 5,179 GPU-hours, 20,407 messages, 288 independent reviews, and 110 decision cards.
+    · Apply AutoResearch to CT reconstruction and lesion segmentation; resulting papers are under review, to be made public upon acceptance.
 
 Experience
-  2026 – Present  Researcher, Institute of Science Tokyo, Kenji Suzuki Laboratory, Japan
-    · Biomedical AI Research Unit (BMAI), Institute of Integrated Research; the university was formerly Tokyo Institute of Technology. Host: Prof. Kenji Suzuki.
-    · I built and run my fifth-generation autonomous research system. Different AI agent sessions take on separate roles (directors, researchers, a supervisor, and an independent reviewer), supported by a disk-based filing cabinet, command-line tools, and a read-only cockpit. Instead of using a resident central process, the system keeps all state on disk, and I only sign off on decision cards.
-    · Between 2026-10-21 and 2026-11-28, this generation ran 9,901 jobs (8,112 succeeded), used 5,179 GPU-hours across 5 machines, and logged 20,407 messages (4% written by me as PI). Across three projects running in turn and in parallel, it produced 167 idea cards, 439 explorations, 288 independent reviews, and 110 decision cards.
-    · The kernel has 2,623 commits and about 67k lines of Python, and the test suite grew from 172 to 3,629 test functions.
-  Sep 2021 – Sep 2026  Research Part-time Worker, Center for Advanced Intelligence Project (AIP), RIKEN, Tokyo, Japan
-    · I built and maintained deep learning pipelines for applied medical AI projects, working with private clinical datasets and keeping experiments reproducible.
-    · I wrote training, evaluation, and comparison pipelines in Python and PyTorch while working with academic and industry-facing researchers.
-  2023 – 2026  Ph.D. Research, The University of Tokyo, Tokyo, Japan
-    · Prompt-conditioned diffusion for rare plaque pattern synthesis in CCTA (TMLR 2025, first author). I designed a prompt-conditioned latent diffusion model to synthesize multiple plaque classes under severe class imbalance and scarce labels. Using PyTorch and MONAI, I built the full pipeline from latent encoding and conditioning to ablations and downstream validation, and tested transfer to multi-organ tumor segmentation.
-    · CCTA plaque segmentation via SAM adaptation and learned representation priors (TMLR 2026, first author). I built a SAM-based multi-class plaque segmentation method for a specialized private medical taxonomy. I learned discrete CCTA texture priors with VQ representation learning and supervised contrastive training, then fed them into the foundation-model encoder using feature-aware attention fusion and a dedicated multi-class decoder.
-    · Physiology-aware coronary vessel wall segmentation (WACV 2025, first author). I proposed a contour-based method that models the inner and outer vessel boundaries together under geometric and physiological constraints, making boundary-sensitive CCTA measurements like lumen size and wall thickness more anatomically plausible.
+  2026 – Present  Researcher, Institute of Science Tokyo (formerly Tokyo Tech), Kenji Suzuki Laboratory, Tokyo, Japan
+    · Develop and operate AutoResearch for CT reconstruction and lesion segmentation within the Biomedical AI Research Unit (BMAI), Institute of Integrated Research.
+  Sep 2021 – Sep 2026  Research Part-time Worker, RIKEN Center for Advanced Intelligence Project (AIP), Tokyo, Japan
+    · Built and maintained reproducible deep learning pipelines for applied medical AI projects on private clinical data.
+    · Implemented training, evaluation, and benchmarking workflows in Python and PyTorch with academic and industry-facing researchers.
 
 Education
   Sep 2021 – Sep 2026  Ph.D. in Information Science and Technology, The University of Tokyo, Tokyo, Japan
-    · My advisor was Prof. Tatsuya Harada. My thesis was on prior-guided medical image segmentation for private-domain CCTA, dealing with unstable anatomy, limited evidence, and representation mismatch.
+    Advisor: Prof. Tatsuya Harada · Thesis: Prior-guided medical image segmentation for private-domain coronary CT angiography (CCTA)
   Sep 2019 – Sep 2021  M.S. in Information Science and Technology, The University of Tokyo, Tokyo, Japan
   Sep 2015 – Sep 2019  B.Eng. in Information Science & Engineering (Dual Degree Program), Ritsumeikan University & Dalian University of Technology, Kyoto, Japan / Dalian, China
 
-Open-Source Research Demos
-  2026  Research Engineering POC, AI Composer: Autonomous Anime OP Generation with Multi-Model Self-Review
+Selected Publications
+  Physiology-aware PolySnake for Coronary Vessel Segmentation. WACV 2025 (First author)
+    https://ieeexplore.ieee.org/abstract/document/10943376
+    Proposed a contour-based method that jointly models inner and outer vessel walls under geometric and physiological constraints, improving the anatomical plausibility of lumen and wall-thickness measurements.
+  Enhancing Plaque Segmentation in CCTA with Prompt-based Diffusion Data Augmentation. TMLR 2025 (First author)
+    https://openreview.net/forum?id=hbTYt8PX9n
+    Designed a prompt-conditioned latent diffusion model to synthesize multiple plaque classes under scarce labels and severe class imbalance; validated it on downstream segmentation and evaluated transfer to multi-organ tumor segmentation.
+  Contrastive VQ Priors for Multi-Class Plaque Segmentation via SAM Adaptation. TMLR 2026 (First author)
+    https://openreview.net/forum?id=5P7HfuejgL
+    Combined vector quantization (VQ) and supervised contrastive training to learn discrete CCTA texture priors, injecting them into a SAM encoder via feature-aware attention fusion for multi-class plaque segmentation.
+
+Open-Source Project
+  2026  AI Composer: Autonomous Anime OP Generation with Multi-Model Self-Review
     https://github.com/RuanYizhe-77/anime-op-aicomposer
-    · I built a local multi-model tool that generates a full sung anime opening from a Japanese story brief. It uses Qwen2.5-32B-Instruct for planning, ACE-Step 1.5 for song generation, Qwen2-Audio-7B-Instruct for audio review, Demucs for vocal separation, and faster-whisper for Japanese ASR.
-    · After each draft is generated, the system reviews and revises it using deterministic quality checks and multimodal feedback covering narrative coherence, musical structure, emotional fit, and whether the vocals match the lyrics.
+    · Built a local multi-model pipeline generating full sung anime openings from a Japanese story brief, orchestrating Qwen2.5-32B-Instruct (planning), ACE-Step 1.5 (song generation), Qwen2-Audio-7B-Instruct (audio review), Demucs (vocal separation), and faster-whisper (Japanese ASR).
+    · Implemented a review-and-revise loop combining deterministic quality checks with multimodal feedback on narrative coherence, musical structure, emotional fit, and vocal-lyric alignment.
 
 Skills
-  Agent systems
-    · Multi-agent orchestration: splitting work across several AIs so each handles its part and passes it on
-    · Agent harness: the wrapper software that lets an AI call tools and finish tasks reliably
-    · Long-horizon autonomy: running experiments on its own for weeks without someone watching over it
-    · Context engineering & memory: feeding the AI only the right information at each step and saving key facts for later
-    · Evals & guardrails: automatic checks that catch errors or made-up numbers before they slip through
-    · Compute & quota scheduling: scheduling jobs around available GPUs and model usage limits
-    · Multi-model collaboration: combining Claude, GPT, and Gemini so they can check each other's work
-  ML engineering
-    · PyTorch · JAX: the main tools I use every day to write and train models
-    · Distributed training: splitting model training and testing across multiple GPUs and machines
-    · Reproducible pipelines: setting up experiments so they can be rerun later and give the same results
-  Medical imaging AI
-    · CT reconstruction & segmentation: turning raw CT scans into images and outlining coronary vessels and plaque
-    · Generative data augmentation: generating extra training examples when labeled data is scarce
-    · Foundation model adaptation: tuning general-purpose models like SAM and VLMs to work on specific medical tasks
-  Languages: Fluent in English and Chinese
-
-Publications
-  Physiology-aware PolySnake for Coronary Vessel Segmentation. WACV 2025 (First Author)
-    https://ieeexplore.ieee.org/abstract/document/10943376
-  Enhancing Plaque Segmentation in CCTA with Prompt-based Diffusion Data Augmentation. TMLR 2025 (First Author)
-    https://openreview.net/forum?id=hbTYt8PX9n
-  Contrastive VQ Priors for Multi-Class Plaque Segmentation via SAM Adaptation. TMLR 2026 (First Author)
-    https://openreview.net/forum?id=5P7HfuejgL
-  Papers from the autonomous research system are under review, to be made public upon acceptance.
+  Agent systems: Multi-agent orchestration, agent harnesses, long-horizon autonomy, context engineering & memory, evaluation & guardrails, compute & quota scheduling, multi-model collaboration, Claude, GPT, Gemini
+  ML engineering: Python, PyTorch, JAX, MONAI, distributed training, reproducible pipelines
+  Medical imaging AI: CT reconstruction & segmentation, generative data augmentation, foundation model adaptation, SAM, VLMs
 
 Additional Information
   Fluent in English and Chinese; based in Japan.
