@@ -65,7 +65,7 @@ GitHub    https://github.com/RuanYizhe-77
   自主科研系统产出的论文目前在投，录用后公开。
 
 其他信息
-  我正在找医学 AI、生成式 AI、基础模型、VLM 和应用机器学习方向的研究或研究工程岗位，可以去新加坡。我英语和中文都流利，目前住在日本。
+  英语、中文流利；现居日本。
 
 ========================================================================
 English
@@ -138,4 +138,4 @@ Publications
   Papers from the autonomous research system are under review, to be made public upon acceptance.
 
 Additional Information
-  I am looking for research or research engineering roles in medical AI, generative AI, foundation models, VLMs, and applied machine learning, and I am open to roles in Singapore. I am fluent in English and Chinese, and currently based in Japan.
+  Fluent in English and Chinese; based in Japan.
