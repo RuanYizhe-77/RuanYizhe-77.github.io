@@ -8,15 +8,14 @@ GitHub    https://github.com/RuanYizhe-77
 谷歌学术  https://scholar.google.com/citations?hl=en&user=ebZxib8AAAAJ
 
 个人简介
-  东京科学大学铃木贤治研究室研究员，做自主科研 AI 系统，应用在医学影像方向。开发并运行多智能体系统 AutoResearch，把课题从立题、实验、独立复核做到论文写作，人类 PI 只在关键决定上签字。博士毕业于东京大学，研究带先验的冠脉 CT 血管造影（CCTA）分割，发表三篇第一作者论文（WACV 2025、TMLR 2025、TMLR 2026）。
+  东京科学大学铃木贤治研究室研究员，做自主科研 AI 系统，应用在医学影像方向。开发并运行多智能体系统 AutoResearch，把课题从立题、实验、独立复核做到论文写作，人只在关键决定上签字。博士毕业于东京大学，研究带先验的冠脉 CT 血管造影（CCTA）分割，发表三篇第一作者论文（WACV 2025、TMLR 2025、TMLR 2026）。
 
 AutoResearch
-  2026 – 现在  多智能体自主科研系统（创建者与 PI；私有仓库）
-    一套自主科研系统，由 AI 智能体分任主任、研究员、监理与复核，把课题从立题、实验、独立复核做到论文写作。PI 只在关键决定上签字。
+  2026 – 现在  多智能体自主科研系统（创建者；私有仓库）
+    一套自主科研系统，由 AI 智能体分任主任、研究员、监理与复核，把课题从立题、实验、独立复核做到论文写作。人只在关键决定上签字。
     · 把全部状态存成磁盘上的普通文件（想法卡、预注册方案、结果、复核意见和只追加账本），不设常驻中枢进程；每步都留记录，任何会话都能从文件接着做。
     · 要求结果先通过独立复核才采纳：由另一个模型家族的单独会话，对照看到结果前冻结的判据核对。
-    · 把关键决定做成决策卡交给 PI：一句话标题，写清选项与后果，最多三个带出处的数字；PI 写的消息只占全部的 4%。
-    · 推进 3 个课题，5 台机器运行 38 天（2026-10-21 至 2026-11-28）：9,901 条作业、5,179 GPU·小时、20,407 条消息、288 份独立复核、110 张决策卡。
+    · 把关键决定做成决策卡交给人：一句话标题，写清选项与后果，最多三个带出处的数字；人写的消息只占全部的 4%。
     · 用于 CT 重建与病灶分割；论文在投，录用后公开。
 
 研究经历
@@ -71,15 +70,14 @@ LinkedIn        https://www.linkedin.com/in/YizheRuan
 Google Scholar  https://scholar.google.com/citations?hl=en&user=ebZxib8AAAAJ
 
 Summary
-  Researcher at Institute of Science Tokyo (Kenji Suzuki Laboratory), developing autonomous AI research systems for medical imaging. Built and operate AutoResearch, a multi-agent system executing end-to-end research projects with human PI sign-off on key decisions. Ph.D. from The University of Tokyo on prior-guided coronary CT angiography (CCTA) segmentation, with three first-author papers (WACV 2025, TMLR 2025, TMLR 2026).
+  Researcher at Institute of Science Tokyo (Kenji Suzuki Laboratory), developing autonomous AI research systems for medical imaging. Built and operate AutoResearch, a multi-agent system executing end-to-end research projects with human sign-off on key decisions. Ph.D. from The University of Tokyo on prior-guided coronary CT angiography (CCTA) segmentation, with three first-author papers (WACV 2025, TMLR 2025, TMLR 2026).
 
 AutoResearch
-  2026 – Present  Autonomous multi-agent research system (Creator and PI; private repository)
-    Coordinates AI agents as project directors, researchers, a supervisor, and an independent reviewer from problem formulation through experiments and review to paper writing, reserving PI sign-off for key decisions.
+  2026 – Present  Autonomous multi-agent research system (Creator; private repository)
+    Coordinates AI agents as project directors, researchers, a supervisor, and an independent reviewer from problem formulation through experiments and review to paper writing, reserving human sign-off for key decisions.
     · Persist all state in plain files on disk (idea cards, pre-registered plans, results, reviews, and an append-only ledger) without a long-running central process, ensuring step-level auditability and resumability across sessions.
     · Enforce independent review before accepting any result: a separate session from another model family validates outputs against criteria frozen before results are observed.
-    · Route key decisions to the PI via structured decision cards (one-line title, options and consequences, and at most three sourced numbers), with the PI writing 4% of all messages.
-    · Executed 3 projects over 38 days (2026-10-21 to 2026-11-28) across 5 machines: 9,901 jobs, 5,179 GPU-hours, 20,407 messages, 288 independent reviews, and 110 decision cards.
+    · Route key decisions to a human via structured decision cards (one-line title, options and consequences, and at most three sourced numbers); human-written messages account for 4% of the total.
     · Apply AutoResearch to CT reconstruction and lesion segmentation; resulting papers are under review, to be made public upon acceptance.
 
 Experience
